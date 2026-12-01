@@ -1280,6 +1280,71 @@ button,select,input{font-family:'Manrope',sans-serif!important;font-weight:600!i
  .day-navigation.bottom-nav>span{font-size:10px!important}
 }
 
+
+/* PATCH FINAL: barra inferior e selos claros */
+html body main.shell section.planner #daySlides + .day-navigation.bottom-nav{
+ display:grid!important;grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr)!important;
+ width:100%!important;min-height:58px!important;box-sizing:border-box!important;
+ margin:16px 0 0!important;padding:8px 0!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+html body main.shell section.planner .day-navigation.bottom-nav{
+ border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;border-radius:0!important;
+}
+html body main.shell section.planner .day-navigation.bottom-nav #prevDayBottom,
+html body main.shell section.planner .day-navigation.bottom-nav #nextDayBottom{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:132px!important;height:48px!important;
+ padding:0 20px!important;box-sizing:border-box!important;
+ background:#8c5a43!important;color:#ffffff!important;
+ border:1px solid #e1b99e!important;border-radius:10px!important;
+ font-size:13px!important;font-weight:800!important;opacity:1!important;
+}
+html body main.shell section.planner .day-navigation.bottom-nav #prevDayBottom:disabled{
+ background:#39271f!important;color:#e7d5ca!important;
+ border-color:#765543!important;opacity:1!important;
+}
+html body main.shell section.planner .day-navigation.bottom-nav #bottomCounter{
+ color:#ffffff!important;font-size:13px!important;font-weight:800!important;
+ text-align:center!important;opacity:1!important;
+}
+html body main.shell section.planner .planner-note{
+ color:#f3e5dc!important;font-size:12px!important;font-weight:600!important;
+}
+/* Selo de formato e categoria: não usar texto bege sobre branco */
+html body main.shell #daySlides .day-slide .format-label,
+html body main.shell #daySlides .day-slide .format-label.reel,
+html body main.shell #daySlides .day-slide .format-label.static{
+ background:#8c5a43!important;color:#ffffff!important;
+ border:1px solid #e1b99e!important;opacity:1!important;
+ font-weight:800!important;
+}
+html body main.shell #daySlides .day-slide .post-category{
+ background:#76513f!important;color:#ffffff!important;
+ border:1px solid #b8896d!important;opacity:1!important;
+ font-weight:800!important;
+}
+html body main.shell #daySlides .day-slide .open-hint,
+html body main.shell #daySlides .day-slide .open-hint b{
+ color:#ffd4b8!important;opacity:1!important;font-weight:800!important;
+}
+html body main.shell #daySlides .day-slide .day-heading p,
+html body main.shell #daySlides .day-slide .post-summary,
+html body main.shell #daySlides .day-slide .details-content p{
+ color:#f3e7df!important;opacity:1!important;
+}
+@media(max-width:700px){
+ html body main.shell section.planner .day-navigation.bottom-nav{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:6px!important;
+ }
+ html body main.shell section.planner .day-navigation.bottom-nav #prevDayBottom,
+ html body main.shell section.planner .day-navigation.bottom-nav #nextDayBottom{
+  min-width:0!important;width:100%!important;padding:0 6px!important;font-size:10px!important;
+ }
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
