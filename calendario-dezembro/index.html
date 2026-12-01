@@ -791,6 +791,12 @@ main.shell{width:min(1020px,100%)!important;padding:34px 28px 64px!important}
 }
 .monthly-day[data-status]:hover{filter:saturate(1.06);transform:translateY(-1px)}
 
+
+/* Indicador de status sempre visível no checklist mensal */
+.monthly-day{grid-template-columns:42px minmax(0,1fr) auto auto!important;gap:9px!important}
+.status-color-label{display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;border-radius:20px;font:700 9px 'Manrope',sans-serif;white-space:nowrap}
+@media(max-width:700px){.monthly-day{grid-template-columns:38px minmax(0,1fr) auto!important;gap:7px!important}.status-color-label{grid-column:2;grid-row:2;justify-self:start;padding:5px 8px;font-size:8px}.monthly-day select{grid-column:3;grid-row:1 / span 2}}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1627,12 +1633,34 @@ document.addEventListener('DOMContentLoaded',function(){
      const select=document.createElement('select');select.setAttribute('aria-label','Status da publicação do dia '+day);
      Object.entries(statusLabels).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option);});
      select.value=statuses[date]||(date==='2026-12-01'?'published':'pending');
-     row.dataset.status=select.value;select.addEventListener('change',()=>{
-       statuses[date]=select.value;row.dataset.status=select.value;
+     const statusBadge=document.createElement('span');statusBadge.className='status-color-label';
+     function paintStatus(value){
+       const palette={
+         pending:{label:'Não programado',bg:'#f4e4dc',fg:'#8d5946',border:'#c58a73',card:'#fff8f4'},
+         programmed:{label:'Programado',bg:'#f3e8cd',fg:'#80602e',border:'#c09a55',card:'#fffaf0'},
+         published:{label:'Publicado',bg:'#e2ecdc',fg:'#536d4b',border:'#78936d',card:'#f7fbf4'}
+       };
+       const p=palette[value]||palette.pending;
+       row.dataset.status=value;statusBadge.textContent=p.label;
+       row.style.setProperty('background-color',p.card,'important');
+       row.style.setProperty('border','1px solid '+p.bg,'important');
+       row.style.setProperty('border-left','5px solid '+p.border,'important');
+       num.style.setProperty('background-color',p.bg,'important');
+       num.style.setProperty('color',p.fg,'important');
+       select.style.setProperty('background-color',p.card,'important');
+       select.style.setProperty('border-color',p.border,'important');
+       select.style.setProperty('color',p.fg,'important');
+       statusBadge.style.setProperty('background-color',p.bg,'important');
+       statusBadge.style.setProperty('color',p.fg,'important');
+       statusBadge.style.setProperty('border','1px solid '+p.border,'important');
+     }
+     paintStatus(select.value);
+     select.addEventListener('change',()=>{
+       statuses[date]=select.value;paintStatus(select.value);
        try{localStorage.setItem(statusKey,JSON.stringify(statuses));}catch(e){}
        updateChecklist();
      });
-     row.append(num,info,select);monthlyDays.appendChild(row);
+     row.append(num,info,statusBadge,select);monthlyDays.appendChild(row);
    }
    function updateChecklist(){
      const values=Array.from(monthlyDays.querySelectorAll('select')).map(s=>s.value);
