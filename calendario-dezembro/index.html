@@ -2593,7 +2593,12 @@ document.addEventListener('DOMContentLoaded',function(){
        raw.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const li=document.createElement('li');li.textContent=line.replace(/^\d+\.\s*/,'');ol.appendChild(li);});
        block.appendChild(ol);
      }else{
-       const p=document.createElement('p');p.textContent=raw;block.appendChild(p);
+       // Preserva o texto original, mas transforma blocos com parágrafos separados
+       // em parágrafos HTML reais para melhorar leitura e escaneabilidade.
+       const chunks=raw.split(/\n\s*\n+/).map(part=>part.trim()).filter(Boolean);
+       (chunks.length?chunks:[raw]).forEach(part=>{
+         const p=document.createElement('p');p.textContent=part;block.appendChild(p);
+       });
        if(/legenda estratégica/i.test(label))block.classList.add('caption-block');
        if(/hashtags/i.test(label))block.classList.add('hashtag-block');
      }
@@ -2882,4 +2887,167 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<style id="typography-final-rendered">
+
+/* REVISÃO TIPOGRÁFICA DOS ELEMENTOS REALMENTE RENDERIZADOS */
+body,body button,body select,body input{
+ font-family:'Manrope',Arial,sans-serif!important;
+ letter-spacing:0!important;
+ word-spacing:normal!important;
+}
+body{font-size:14px!important;line-height:1.68!important}
+body p{margin:0!important;text-align:left!important;text-wrap:pretty}
+h1,h2,h3,h4,.post-title,.overview-title,.day-current strong{
+ font-family:'Cormorant Garamond',Georgia,serif!important;
+ letter-spacing:-.018em!important;
+ text-wrap:pretty;
+}
+.hero-simple h1{font-size:clamp(39px,5.4vw,62px)!important;line-height:1.04!important;margin:0 0 14px!important}
+.hero-simple p{font-size:15px!important;line-height:1.78!important;max-width:62ch!important}
+.section-intro h2,.overview-heading h2,.checklist-heading h2{
+ font-size:clamp(30px,3.1vw,38px)!important;line-height:1.1!important;
+ margin:7px 0 9px!important;
+}
+.section-intro p,.overview-heading p,.checklist-heading p{
+ font-size:13px!important;line-height:1.72!important;max-width:68ch!important;
+}
+.eyebrow,.day-kicker,.overview-date,.overview-format,.overview-count{
+ font:800 10px/1.45 'Manrope',Arial,sans-serif!important;letter-spacing:.11em!important;
+}
+.day-current strong{font-size:clamp(20px,2.3vw,27px)!important;line-height:1.22!important}
+.day-current small,.day-current span{font-size:10px!important;line-height:1.5!important;letter-spacing:.09em!important}
+.day-heading h3{font-size:clamp(25px,2.8vw,33px)!important;line-height:1.16!important;margin:6px 0 8px!important}
+.day-heading p{font-size:13px!important;line-height:1.7!important;max-width:64ch!important}
+.day-heading .format-label{font:800 10px/1.45 'Manrope',sans-serif!important;letter-spacing:.08em!important}
+#daySlides .day-slide article.post .post-title{
+ font:600 clamp(27px,3vw,34px)/1.15 'Cormorant Garamond',Georgia,serif!important;
+ letter-spacing:-.025em!important;margin:0!important;max-width:28ch!important;
+}
+#daySlides .day-slide article.post .post-summary{
+ font:400 13px/1.75 'Manrope',Arial,sans-serif!important;
+ max-width:72ch!important;margin:0!important;letter-spacing:0!important;
+}
+#daySlides .day-slide article.post .post-category{
+ font:800 10px/1.45 'Manrope',Arial,sans-serif!important;letter-spacing:.02em!important;
+ padding:7px 12px!important;
+}
+#daySlides .day-slide article.post .open-hint{
+ font:800 12px/1.5 'Manrope',Arial,sans-serif!important;letter-spacing:0!important;
+ padding:14px 0 0!important;margin:8px 0 0!important;
+}
+#daySlides .day-slide article.post .open-hint b{font-size:17px!important;line-height:1!important}
+
+/* Importante: o JavaScript converte as seções originais em .material-block */
+#daySlides .day-slide article.post .details-content{
+ width:100%!important;max-width:100%!important;text-align:left!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta{
+ padding:13px 16px!important;gap:8px 16px!important;margin:0 0 16px!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta strong{
+ font:800 10px/1.5 'Manrope',sans-serif!important;letter-spacing:.09em!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta span{
+ font:600 12px/1.55 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .details-content .material-grid{
+ gap:14px!important;align-items:start!important;
+}
+#daySlides .day-slide article.post .details-content .material-block{
+ padding:19px 21px!important;text-align:left!important;
+}
+#daySlides .day-slide article.post .details-content .material-block h4{
+ margin:0 0 11px!important;
+ font:800 11px/1.5 'Manrope',Arial,sans-serif!important;
+ letter-spacing:.085em!important;
+}
+#daySlides .day-slide article.post .details-content .material-block p,
+#daySlides .day-slide article.post .details-content .material-block li{
+ max-width:76ch!important;margin:0 0 10px!important;
+ color:#f0e4dc!important;
+ font:400 13px/1.82 'Manrope',Arial,sans-serif!important;
+ letter-spacing:0!important;word-spacing:0!important;
+ white-space:pre-line!important;overflow-wrap:break-word!important;
+}
+#daySlides .day-slide article.post .details-content .material-block p:last-child,
+#daySlides .day-slide article.post .details-content .material-block li:last-child{margin-bottom:0!important}
+#daySlides .day-slide article.post .details-content .material-block.caption-block p{
+ font-size:14px!important;line-height:1.85!important;max-width:72ch!important;
+}
+#daySlides .day-slide article.post .details-content .material-block.hashtag-block p{
+ font-size:12px!important;line-height:1.8!important;letter-spacing:.015em!important;
+}
+#daySlides .day-slide article.post .details-content .material-block.script-block{
+ padding:21px 22px!important;
+}
+#daySlides .day-slide article.post .details-content .script-parts{
+ gap:12px!important;align-items:stretch!important;
+}
+#daySlides .day-slide article.post .details-content .script-part{
+ padding:15px 16px!important;display:flex!important;flex-direction:column!important;gap:6px!important;
+}
+#daySlides .day-slide article.post .details-content .script-part b{
+ font:800 10px/1.45 'Manrope',sans-serif!important;letter-spacing:.1em!important;
+ margin:0 0 3px!important;
+}
+#daySlides .day-slide article.post .details-content .script-part p{
+ font:400 13px/1.78 'Manrope',Arial,sans-serif!important;max-width:none!important;
+}
+#daySlides .day-slide article.post .details-content .direction-list{
+ display:grid!important;gap:8px!important;margin:0!important;padding-left:21px!important;
+}
+#daySlides .day-slide article.post .details-content .direction-list li{
+ padding-left:4px!important;margin:0!important;
+}
+#daySlides .day-slide article.post .details-content .copy-caption{
+ font:800 12px/1.45 'Manrope',sans-serif!important;padding:12px 18px!important;
+ letter-spacing:0!important;
+}
+#daySlides .day-slide article.post>.check{
+ font:700 12px/1.5 'Manrope',sans-serif!important;padding:13px 15px!important;
+}
+
+/* Cartões da visão geral e painéis de rotina */
+.overview-title{font-size:clamp(20px,2.1vw,24px)!important;line-height:1.2!important}
+.overview-summary{font:400 11px/1.68 'Manrope',sans-serif!important;letter-spacing:0!important}
+.overview-category,.overview-action{font:800 10px/1.5 'Manrope',sans-serif!important}
+.month-progress>div:first-child{font:600 11px/1.55 'Manrope',sans-serif!important}
+.day-navigation.bottom-nav>span{font:800 12px/1.5 'Manrope',sans-serif!important}
+.day-navigation.bottom-nav>button{font:800 12px/1.45 'Manrope',sans-serif!important}
+.checklist-total strong{font-size:38px!important;line-height:1!important}
+.checklist-total span,.checklist-legend,.checklist-filter,#checklistPending,#storiesPending{
+ font:700 11px/1.55 'Manrope',sans-serif!important;
+}
+#monthlyDays .monthly-day .day-info strong{font:800 12px/1.45 'Manrope',sans-serif!important}
+#monthlyDays .monthly-day .day-info small{font:500 10px/1.55 'Manrope',sans-serif!important}
+#monthlyDays .monthly-day .status-color-label{font:800 10px/1.4 'Manrope',sans-serif!important}
+#monthlyDays .monthly-day select{font:700 11px/1.45 'Manrope',sans-serif!important}
+#storiesDays .story-day-title strong{font:800 12px/1.5 'Manrope',sans-serif!important}
+#storiesDays .story-day-title small{font:500 10px/1.6 'Manrope',sans-serif!important}
+#storiesDays .story-item b{font:800 10px/1.5 'Manrope',sans-serif!important;letter-spacing:.04em!important}
+#storiesDays .story-item small{font:500 11px/1.7 'Manrope',sans-serif!important}
+.backup-actions strong{font:800 12px/1.5 'Manrope',sans-serif!important}
+.backup-actions small{font:500 11px/1.65 'Manrope',sans-serif!important}
+.backup-buttons button{font:800 11px/1.45 'Manrope',sans-serif!important}
+.checklist-note,.planner-note,footer .foot{font:500 11px/1.7 'Manrope',sans-serif!important}
+button,select,input{letter-spacing:0!important}
+
+/* Largura de leitura e ritmo consistentes em cada viewport */
+@media(max-width:700px){
+ .hero-simple h1{font-size:clamp(36px,9vw,46px)!important}
+ .hero-simple p{font-size:13px!important;line-height:1.72!important}
+ .section-intro h2,.overview-heading h2,.checklist-heading h2{font-size:29px!important}
+ #daySlides .day-slide article.post .post-title{font-size:28px!important;line-height:1.15!important}
+ #daySlides .day-slide article.post .post-summary{font-size:12px!important;line-height:1.72!important}
+ #daySlides .day-slide article.post .details-content .material-block{padding:15px!important}
+ #daySlides .day-slide article.post .details-content .material-block h4{font-size:10px!important}
+ #daySlides .day-slide article.post .details-content .material-block p,
+ #daySlides .day-slide article.post .details-content .material-block li{font-size:12px!important;line-height:1.78!important}
+ #daySlides .day-slide article.post .details-content .material-block.caption-block p{font-size:13px!important}
+ #daySlides .day-slide article.post .details-content .script-part p{font-size:12px!important}
+ .overview-summary{font-size:11px!important}
+}
+
+</style>
 </body></html>
