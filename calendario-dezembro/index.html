@@ -760,6 +760,37 @@ main.shell{width:min(1020px,100%)!important;padding:34px 28px 64px!important}
  .day-current strong{font-size:21px!important}
 }
 
+
+/* CORES DE STATUS — checklist mensal */
+.monthly-day[data-status="pending"]{
+ background:#fbf4f0!important;border:1px solid #ead5ca!important;border-left:4px solid #b98772!important;
+}
+.monthly-day[data-status="pending"] .day-number{
+ background:#f0dfd6!important;color:#8c5c49!important;
+}
+.monthly-day[data-status="pending"] select{
+ background:#fffaf7!important;border-color:#dfc3b5!important;color:#895b49!important;
+}
+.monthly-day[data-status="programmed"]{
+ background:#fbf5e9!important;border:1px solid #ead9b8!important;border-left:4px solid #bd9554!important;
+}
+.monthly-day[data-status="programmed"] .day-number{
+ background:#f1e5cb!important;color:#85652e!important;
+}
+.monthly-day[data-status="programmed"] select{
+ background:#fffaf0!important;border-color:#dfc99f!important;color:#80602d!important;
+}
+.monthly-day[data-status="published"]{
+ background:#f2f6ef!important;border:1px solid #d8e2d1!important;border-left:4px solid #748b68!important;
+}
+.monthly-day[data-status="published"] .day-number{
+ background:#e1eadb!important;color:#536b4b!important;
+}
+.monthly-day[data-status="published"] select{
+ background:#fbfdf9!important;border-color:#c6d5bd!important;color:#536b4b!important;
+}
+.monthly-day[data-status]:hover{filter:saturate(1.06);transform:translateY(-1px)}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
