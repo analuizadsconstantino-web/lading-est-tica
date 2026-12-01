@@ -1567,6 +1567,38 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* REFINO DA ESTRUTURA INICIAL E LEITURA DO PLANEJAMENTO */
+.hero{padding-bottom:clamp(38px,5vw,64px)!important}
+.hero-simple{max-width:900px!important;padding:clamp(4px,1vw,12px) 0!important}
+.hero-simple h1{max-width:780px!important;letter-spacing:-1px!important}
+.hero-simple p{max-width:650px!important;margin-top:12px!important}
+main.shell{max-width:1320px!important}
+.planner{padding:clamp(22px,4vw,44px)!important}
+.section-intro{max-width:780px!important;margin:0 auto 26px 0!important}
+.section-intro h2{margin:8px 0 10px!important}
+.section-intro p{max-width:700px!important}
+.month-progress{margin-bottom:22px!important}
+.day-navigation:not(.bottom-nav){margin-bottom:22px!important}
+#daySlides{min-width:0!important}
+.day-slide{min-height:230px!important}
+.day-heading{display:flex!important;align-items:center!important}
+.day-heading>div{min-width:0!important}
+.day-heading .format-label{flex-shrink:0!important}
+.day-slide .post{max-width:100%!important}
+.day-navigation.bottom-nav{position:relative!important;margin-top:20px!important;padding-top:16px!important;border-top:1px solid #634738!important}
+.monthly-checklist{margin-top:28px!important}
+.checklist-heading{padding-bottom:8px!important}
+#monthlyDays,#storiesDays{align-items:stretch!important}
+@media(max-width:640px){
+ .hero-simple{padding:0!important}
+ .planner{padding:18px 14px!important}
+ .day-heading{gap:12px!important}
+ .day-heading .format-label{align-self:flex-start!important}
+ .day-slide{min-height:0!important}
+ .day-navigation.bottom-nav{position:static!important}
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -2377,9 +2409,22 @@ document.addEventListener('DOMContentLoaded',function(){
    ['prevDay','prevDayBottom'].forEach(id=>$(id).disabled=current===0);
    ['nextDay','nextDayBottom'].forEach(id=>$(id).disabled=current===slides.length-1);
  }
- function move(delta){current=Math.max(0,Math.min(slides.length-1,current+delta));update();window.scrollTo({top:0,behavior:'smooth'});}
- ['prevDay','prevDayBottom'].forEach(id=>$(id).addEventListener('click',()=>move(-1)));
- ['nextDay','nextDayBottom'].forEach(id=>$(id).addEventListener('click',()=>move(1)));
+ function move(delta,event){
+   const next=Math.max(0,Math.min(slides.length-1,current+delta));
+   if(next===current)return;
+   // Mantém o ponto de leitura: a navegação não deve mandar a página ao topo.
+   const anchor=event&&event.currentTarget;
+   const before=anchor?anchor.getBoundingClientRect().top:null;
+   current=next;update();
+   if(anchor&&before!==null){
+     requestAnimationFrame(()=>{
+       const after=anchor.getBoundingClientRect().top;
+       window.scrollBy(0,after-before);
+     });
+   }
+ }
+ ['prevDay','prevDayBottom'].forEach(id=>$(id).addEventListener('click',e=>move(-1,e)));
+ ['nextDay','nextDayBottom'].forEach(id=>$(id).addEventListener('click',e=>move(1,e)));
  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
  update();
 
