@@ -512,6 +512,83 @@ main.shell{width:min(960px,100%)!important;padding:30px 26px 55px!important}
 .content-plan-block{background:#f7eee8!important;border:1px solid #e7d2c4!important;border-left:4px solid #75432f!important;border-radius:12px!important;padding:16px 18px!important;margin:16px 0!important}
 .content-plan-block h4{font-size:11px!important;letter-spacing:.8px!important;color:#4A2415!important;margin:0 0 9px!important}
 .content-plan-block p{font-size:13px!important;line-height:1.8!important;color:#39271f!important;white-space:pre-line!important}
+
+/* REFINAMENTO UI/UX — painel editorial */
+:root{--ui-shadow:0 12px 34px rgba(58,29,17,.07)}
+html{scroll-padding-top:18px}
+body{background:#f8f4f0}
+.hero{box-shadow:0 5px 22px rgba(43,15,8,.08)}
+main.shell{width:min(1040px,100%)!important;padding-top:38px!important}
+.planner{max-width:900px!important}
+.section-intro{margin-bottom:22px!important;padding-bottom:18px!important}
+.section-intro h2{font-size:30px!important}
+.month-progress{padding:13px 16px!important;border-radius:12px!important;box-shadow:0 3px 12px rgba(58,29,17,.035)}
+.day-navigation{padding:15px 18px!important;border-radius:13px!important;transition:box-shadow .2s ease,transform .2s ease}
+.day-navigation>button{border-radius:50%!important;transition:background .2s ease,color .2s ease,transform .2s ease}
+.day-navigation>button:hover:not(:disabled){background:#4A2415!important;color:#fff!important;transform:translateY(-1px)}
+.day-slide{padding:25px 28px!important;border-radius:16px!important;box-shadow:var(--ui-shadow)!important;transition:box-shadow .22s ease,transform .22s ease}
+.day-slide .post-title{font-size:26px!important;line-height:1.24!important;margin-bottom:4px!important}
+.day-slide .post-summary{max-width:760px!important;font-size:13px!important;line-height:1.75!important}
+.day-slide .details-content{margin-top:20px!important}
+.material-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+.material-block{min-width:0!important;margin:0!important;padding:16px 17px!important;background:#fffdfa!important;border:1px solid #eee2d9!important;border-radius:12px!important;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease!important}
+.material-block:hover{border-color:#d9bda9!important;box-shadow:0 7px 20px rgba(58,29,17,.055)!important;transform:translateY(-1px)}
+.material-block h4{font-size:10px!important;letter-spacing:1px!important;margin-bottom:9px!important}
+.material-block p{font-size:12px!important;line-height:1.75!important;color:#59463c!important;white-space:pre-line!important}
+.material-block.script-block,.material-block.content-plan-block,.material-block.caption-block,.material-block:has(.direction-list){grid-column:1/-1!important}
+.script-parts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.script-part{padding:13px!important;background:#f9f1eb!important;border-radius:9px!important}
+.script-part b{display:block!important;margin-bottom:6px!important;color:#75432f!important;font-size:10px!important;letter-spacing:.8px!important}
+.script-part p{margin:0!important}
+.content-plan-block{background:#f6ece4!important;border-color:#e7d2c4!important}
+.copy-caption{margin-top:8px!important;padding:12px 18px!important;border-radius:30px!important;background:#4A2415!important;color:#fff7f1!important;font-weight:600!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important}
+.copy-caption:hover{background:#75432f!important;transform:translateY(-2px)!important;box-shadow:0 7px 18px rgba(74,36,21,.18)!important}
+.check{display:flex!important;gap:8px!important;align-items:center!important;margin-top:14px!important;padding:11px 13px!important;border-radius:9px!important;background:#f8f2ed!important}
+.monthly-checklist{max-width:900px;margin:32px auto 0;padding:24px 26px;background:#fff;border:1px solid #eadbd1;border-radius:16px;box-shadow:var(--ui-shadow)}
+.checklist-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}
+.checklist-heading h2{margin:4px 0 5px;font:500 29px/1.2 'Playfair Display',serif;color:#432014}
+.checklist-heading p{margin:0;color:#806b60;font-size:12px;line-height:1.6}
+.checklist-total{display:grid;gap:3px;text-align:right;white-space:nowrap}
+.checklist-total strong{font:600 25px 'Playfair Display',serif;color:#4A2415}
+.checklist-total span{font-size:10px;color:#806b60}
+.checklist-progress{height:6px;background:#f0e5dd;border-radius:20px;overflow:hidden;margin-bottom:15px}
+.checklist-progress i{display:block;width:0;height:100%;background:#75432f;border-radius:20px;transition:width .25s ease}
+.checklist-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;color:#806b60;font-size:10px}
+.checklist-legend span{display:flex;align-items:center;gap:6px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.legend-dot.programmed{background:#75432f}.legend-dot.pending{background:#d7c8be}.legend-dot.published{background:#6e876d}
+.checklist-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#faf6f2;border:1px solid #eee2d9;border-radius:10px;margin-bottom:12px;color:#806b60;font-size:10px}
+.checklist-filter{display:flex;align-items:center;gap:8px}
+.checklist-filter select{padding:7px 28px 7px 10px;border:1px solid #e3d2c6;border-radius:7px;background:#fff;color:#432014;font:500 10px 'DM Sans',sans-serif}
+.monthly-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.monthly-day{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid #eee2d9;border-radius:10px;background:#fff;transition:border-color .2s ease,background .2s ease}
+.monthly-day:hover{border-color:#d8bba7;background:#fffdfa}
+.monthly-day .day-number{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#f7eee8;color:#4A2415;font:600 17px 'Playfair Display',serif}
+.monthly-day .day-info{display:grid;gap:3px;min-width:0}
+.monthly-day .day-info strong{font-size:11px;color:#432014}
+.monthly-day .day-info small{font-size:9px;color:#8a776d}
+.monthly-day select{max-width:130px;width:100%;padding:8px 23px 8px 9px;border:1px solid #e6d8ce;border-radius:8px;background:#fff;color:#5b463b;font:500 10px 'DM Sans',sans-serif}
+.monthly-day[data-status="programmed"]{border-left:3px solid #75432f}
+.monthly-day[data-status="published"]{border-left:3px solid #6e876d;background:#fbfdfb}
+.checklist-note{margin:14px 0 0;color:#8a776d;font-size:10px;line-height:1.6}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #B76E51;outline-offset:3px}
+@media(max-width:700px){
+ main.shell{padding:24px 13px 40px!important}
+ .day-slide{padding:19px 15px!important}
+ .day-slide .post-title{font-size:22px!important}
+ .material-grid{grid-template-columns:1fr!important}
+ .material-block.script-block,.material-block.content-plan-block,.material-block.caption-block,.material-block:has(.direction-list){grid-column:1!important}
+ .script-parts{grid-template-columns:1fr!important}
+ .monthly-checklist{padding:19px 14px;margin-top:24px}
+ .checklist-heading{align-items:flex-start}
+ .checklist-heading h2{font-size:25px}
+ .checklist-heading p{font-size:11px}
+ .checklist-total strong{font-size:21px}
+ .monthly-days{grid-template-columns:1fr}
+ .monthly-day{grid-template-columns:38px minmax(0,1fr) 118px;padding:9px}
+ .monthly-day select{font-size:9px;padding:8px 17px 8px 7px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1223,6 +1300,14 @@ PUBLICAÇÃO: mantenha o horário já programado no Instagram; confira capa, áu
 DEPOIS: responda às interações dos Stories e às mensagens com orientação objetiva, sem diagnosticar pelo direct.</p></section><button class="copy-caption" type="button" data-copy="">Copiar legenda + hashtags</button></div></details><label class="check"><input type="checkbox" data-date="2027-01-02"> Publicado</label></article></section>
 <div class="day-navigation bottom-nav"><button type="button" id="prevDayBottom" aria-label="Dia anterior">← Anterior</button><span id="bottomCounter">1 de 35</span><button type="button" id="nextDayBottom" aria-label="Próximo dia">Próximo →</button></div>
   <p class="planner-note">A programação começa em 30/11 para completar a primeira semana e termina em 03/01 para incluir a virada do ano.</p>
+</section>
+<section class="monthly-checklist" id="checklist-mensal" aria-labelledby="checklistTitle">
+  <div class="checklist-heading"><div><span class="eyebrow">CONTROLE DE PRODUÇÃO</span><h2 id="checklistTitle">Checklist de dezembro</h2><p>Marque o que já está programado e acompanhe o que ainda falta organizar.</p></div><div class="checklist-total"><strong id="monthlyDone">0/31</strong><span>dias programados</span></div></div>
+  <div class="checklist-progress"><i id="monthlyProgress"></i></div>
+  <div class="checklist-legend"><span><i class="legend-dot programmed"></i> Programado</span><span><i class="legend-dot pending"></i> Pendente</span><span><i class="legend-dot published"></i> Publicado</span></div>
+  <div class="checklist-tools"><label class="checklist-filter">Visualizar <select id="checklistFilter"><option value="all">Todos os dias</option><option value="pending">Não programados</option><option value="programmed">Programados</option><option value="published">Publicados</option></select></label><span id="checklistPending">31 dias para conferir</span></div>
+  <div class="monthly-days" id="monthlyDays" aria-live="polite"></div>
+  <p class="checklist-note">Este controle fica salvo neste navegador. Marcar um dia aqui não agenda a publicação no Instagram; serve para acompanhar sua organização.</p>
 </section></main><footer><div class="shell foot"><span>ANA CONSTANTINO · ESTÉTICA INTEGRATIVA</span><span>Calendário editorial · Dezembro 2026</span></div></footer>
 
 
@@ -1333,5 +1418,50 @@ document.addEventListener('DOMContentLoaded',function(){
  ['nextDay','nextDayBottom'].forEach(id=>$(id).addEventListener('click',()=>move(1)));
  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
  update();
+
+ // Checklist de todos os dias de dezembro: pendente, programado ou publicado.
+ const monthlyDays=$('monthlyDays');
+ if(monthlyDays){
+   const statusKey='ana-constantino-dec-2026-checklist';
+   const statusLabels={pending:'Não programado',programmed:'Programado',published:'Publicado'};
+   let statuses={};
+   try{statuses=JSON.parse(localStorage.getItem(statusKey)||'{}')||{};}catch(e){}
+   const weekday=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+   for(let day=1;day<=31;day++){
+     const date='2026-12-'+String(day).padStart(2,'0');
+     const dow=weekday[new Date(date+'T12:00:00').getDay()];
+     const row=document.createElement('div');row.className='monthly-day';row.dataset.date=date;
+     const num=document.createElement('span');num.className='day-number';num.textContent=String(day).padStart(2,'0');
+     const info=document.createElement('span');info.className='day-info';
+     const name=document.createElement('strong');name.textContent=dow.charAt(0).toUpperCase()+dow.slice(1);
+     const sub=document.createElement('small');sub.textContent='Dezembro de 2026';
+     info.append(name,sub);
+     const select=document.createElement('select');select.setAttribute('aria-label','Status da publicação do dia '+day);
+     Object.entries(statusLabels).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option);});
+     select.value=statuses[date]||'pending';
+     row.dataset.status=select.value;select.addEventListener('change',()=>{
+       statuses[date]=select.value;row.dataset.status=select.value;
+       try{localStorage.setItem(statusKey,JSON.stringify(statuses));}catch(e){}
+       updateChecklist();
+     });
+     row.append(num,info,select);monthlyDays.appendChild(row);
+   }
+   function updateChecklist(){
+     const values=Array.from(monthlyDays.querySelectorAll('select')).map(s=>s.value);
+     const programmed=values.filter(v=>v==='programmed'||v==='published').length;
+     const published=values.filter(v=>v==='published').length;
+     $('monthlyDone').textContent=programmed+'/31';
+     $('monthlyProgress').style.width=(programmed/31*100)+'%';
+     $('checklistPending').textContent=(31-programmed)+' dias sem programação · '+published+' publicados';
+     const filter=$('checklistFilter').value;
+     monthlyDays.querySelectorAll('.monthly-day').forEach(row=>{
+       const value=row.querySelector('select').value;
+       row.hidden=filter==='all'?false:filter==='pending'?value==='pending':filter===value;
+     });
+   }
+   $('checklistFilter').addEventListener('change',updateChecklist);
+   updateChecklist();
+ }
+
 });
 </script></body></html>
