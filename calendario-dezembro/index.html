@@ -1042,6 +1042,39 @@ html,body,main.shell{background:#1b0f0b!important;color:#f7eee8!important}
  .day-navigation .day-current strong{font-size:19px!important}
 }
 
+
+/* AJUSTE DOS CHECKLISTS — contraste e renderização dos Stories */
+.checklist-tools{
+ background:#38251c!important;border:1px solid #63483b!important;
+ border-radius:12px!important;padding:12px 14px!important;
+ color:#f5e8df!important;
+}
+.checklist-filter,.checklist-tools span{color:#f0dfd3!important}
+.monthly-day .day-info strong{color:#432014!important}
+.monthly-day .day-info small{color:#765447!important}
+.monthly-day[data-status="pending"] .day-info strong,
+.monthly-day[data-status="pending"] .day-info small{color:#6f1721!important}
+.monthly-day[data-status="programmed"] .day-info strong,
+.monthly-day[data-status="programmed"] .day-info small{color:#793454!important}
+.monthly-day[data-status="published"] .day-info strong,
+.monthly-day[data-status="published"] .day-info small{color:#405b38!important}
+.monthly-day[data-status="pending"]{background:#f8e9e8!important}
+.monthly-day[data-status="programmed"]{background:#fff0f7!important}
+.monthly-day[data-status="published"]{background:#f1f7ed!important}
+.stories-days{display:grid!important;gap:10px!important;margin:18px 0!important}
+.story-day{background:#38251c!important;border:1px solid #63483b!important;border-radius:12px!important;overflow:hidden!important}
+.story-day summary{background:#38251c!important;color:#fff2e9!important;padding:15px 17px!important}
+.story-day-title strong{color:#fff5ef!important}
+.story-day-title small{color:#d5c2b6!important}
+.story-day-count{background:#5b4031!important;color:#fff0e7!important}
+.story-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 14px 14px!important}
+.story-item,.story-item.is-done{display:flex!important;gap:10px!important;align-items:flex-start!important;background:#493025!important;border:1px solid #765543!important;border-radius:10px!important;padding:12px!important}
+.story-item b{display:block!important;color:#fff2e9!important;font:700 10px 'Manrope',sans-serif!important;margin-bottom:5px!important}
+.story-item small{display:block!important;color:#e3d1c5!important;font:400 11px/1.6 'Manrope',sans-serif!important;white-space:pre-line!important}
+.story-item.is-done{background:#34402e!important;border-color:#718565!important}
+.story-item.is-done b,.story-item.is-done small{color:#edf4e8!important}
+@media(max-width:700px){.story-items{grid-template-columns:1fr!important}}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1926,6 +1959,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
 });
 
+ document.addEventListener('DOMContentLoaded',function(){
+ const $=id=>document.getElementById(id);
  // Checklist independente dos Stories: quatro itens por data.
  const storiesDays=$('storiesDays');
  if(storiesDays){
@@ -2002,4 +2037,6 @@ document.addEventListener('DOMContentLoaded',function(){
      fileInput.value='';
    });
  }
+
+ });
 </script></body></html>
