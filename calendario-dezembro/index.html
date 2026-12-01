@@ -1599,6 +1599,27 @@ main.shell{max-width:1320px!important}
  .day-navigation.bottom-nav{position:static!important}
 }
 
+
+/* Visão geral editorial — grade compacta e navegável */
+.content-overview{margin:0 0 24px;padding:clamp(20px,3vw,30px);background:#2c1b14;border:1px solid #634638;border-radius:20px;box-shadow:0 16px 34px #0003}
+.overview-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px}
+.overview-heading h2{margin:7px 0 6px;color:#fff7f1;font:600 clamp(27px,3vw,35px)/1.1 'Cormorant Garamond',Georgia,serif}
+.overview-heading p{margin:0;color:#e2d0c5;font:400 12px/1.7 'Manrope',sans-serif}
+.overview-count{flex-shrink:0;padding:8px 12px;border:1px solid #9b7058;border-radius:30px;color:#f3d3b4;font:800 10px 'Manrope',sans-serif}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.overview-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;text-align:left;padding:15px;background:#21120e;border:1px solid #634638;border-radius:13px;color:#fff7f1;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.overview-card:hover{transform:translateY(-3px);border-color:#c18b6b;background:#38251d}
+.overview-card:focus-visible{outline:3px solid #e2b18f;outline-offset:3px}
+.overview-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.overview-date{color:#f1c5a7;font:800 10px 'Manrope',sans-serif}
+.overview-format{color:#e0cabe;font:800 8px 'Manrope',sans-serif;letter-spacing:.7px;text-align:right}
+.overview-title{color:#fff7f1;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif}
+.overview-category{color:#f1bd9b;font:800 9px 'Manrope',sans-serif}
+.overview-summary{color:#e0d0c6;font:400 10px/1.6 'Manrope',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.overview-action{margin-top:auto;padding-top:4px;color:#f3c5a5;font:800 9px 'Manrope',sans-serif}
+@media(max-width:950px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.overview-grid{grid-template-columns:1fr}.overview-heading{align-items:flex-start;flex-direction:column}.overview-card{padding:13px}}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1606,6 +1627,10 @@ main.shell{max-width:1320px!important}
 </div></header>
 <main class="shell"><section class="planner">
   <div class="section-intro"><span class="eyebrow">PLANEJAMENTO EDITORIAL</span><h2>Agenda de publicações</h2><p>Uma publicação por dia. Avance pelas datas e abra o conteúdo para consultar o material completo.</p></div>
+  <section class="content-overview" aria-labelledby="overviewTitle">
+    <div class="overview-heading"><div><span class="eyebrow">VISÃO GERAL</span><h2 id="overviewTitle">Conteúdos do mês</h2><p>Consulte os temas planejados e selecione uma publicação para abrir seus detalhes.</p></div><span class="overview-count">33 publicações</span></div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
   <div class="month-progress"><div><span>Dezembro 2026 · programação diária</span><b id="dayProgress">1 / 33</b></div><div class="track"><i id="dayProgressBar"></i></div></div>
   <div class="day-navigation"><button type="button" id="prevDay" aria-label="Dia anterior" disabled>←</button><div class="day-current"><span id="dayPosition">DIA 01</span><strong id="dayDate">segunda-feira, 30 de novembro de 2026</strong><small id="dayFormat">POST ESTÁTICO</small></div><button type="button" id="nextDay" aria-label="Próximo dia">→</button></div>
   <div id="daySlides"><section class="day-slide" hidden data-index="0" data-date="2026-12-01"><div class="day-heading"><div><span class="day-kicker">SEMANA 01 · PUBLICAÇÃO 01 DE 33</span><h3>terça-feira, 01 de dezembro de 2026</h3><p>Reel profissional com roteiro, cenas de apoio e CTA.</p></div><span class="format-label reel">REEL PROFISSIONAL</span></div><article class="post reel" data-type="reel" data-tag="Reels"><details><summary><span class="post-top"><span class="date">01/12 · Terça</span><span class="format">▶ Reel</span></span><span class="post-title">Quem é Ana Constantino?</span><span class="post-summary">Reel de apresentação profissional publicado em 01/12: apresentação de Ana Constantino, sua atuação como esteticista e cosmetóloga e sua proposta de cuidado individualizado.</span><span class="post-category">Limpeza de pele</span><span class="open-hint">Abrir roteiro e legenda <b>＋</b></span></summary><div class="details-content"><section><h4>Roteiro completo de fala</h4><p>GANCHO: “Eu não escolho um procedimento antes de entender estas coisas sobre sua pele.”
@@ -2389,6 +2414,33 @@ document.addEventListener('DOMContentLoaded',function(){
    btn.textContent=copied?'Legenda copiada!':'Não foi possível copiar';
    setTimeout(()=>btn.textContent='Copiar legenda + hashtags',1800);
  }));
+ // Visão geral em cards: acesso rápido às 33 publicações.
+ const overviewGrid=$('overviewGrid');
+ if(overviewGrid){
+   slides.forEach((slide,index)=>{
+     const card=document.createElement('button');
+     card.type='button';card.className='overview-card';
+     const date=new Date(slide.dataset.date+'T12:00:00');
+     const dateText=date.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+     const title=slide.querySelector('.post-title')?.textContent?.trim()||'Publicação '+(index+1);
+     const summary=slide.querySelector('.post-summary')?.textContent?.trim()||'';
+     const category=slide.querySelector('.post-category')?.textContent?.trim()||'Conteúdo';
+     const format=slide.querySelector('.format-label')?.textContent?.trim()||'PUBLICAÇÃO';
+     card.innerHTML='<span class="overview-card-top"><span class="overview-date"></span><span class="overview-format"></span></span><strong class="overview-title"></strong><span class="overview-category"></span><span class="overview-summary"></span><span class="overview-action">Ver publicação →</span>';
+     card.querySelector('.overview-date').textContent=dateText;
+     card.querySelector('.overview-format').textContent=format;
+     card.querySelector('.overview-title').textContent=title;
+     card.querySelector('.overview-category').textContent=category;
+     card.querySelector('.overview-summary').textContent=summary;
+     card.addEventListener('click',()=>{
+       current=index;update();
+       const target=$('daySlides');
+       const top=target.getBoundingClientRect().top+(window.scrollY||0)-24;
+       window.scrollTo({top,behavior:'smooth'});
+     });
+     overviewGrid.appendChild(card);
+   });
+ }
  // Progresso de publicações salvo neste navegador.
  const checks=Array.from(document.querySelectorAll('.check input[type=checkbox]'));
  const key='ana-calendar-dec-2026-progress';
@@ -2410,18 +2462,17 @@ document.addEventListener('DOMContentLoaded',function(){
    ['nextDay','nextDayBottom'].forEach(id=>$(id).disabled=current===slides.length-1);
  }
  function move(delta,event){
+   if(event){event.preventDefault();event.stopPropagation();}
    const next=Math.max(0,Math.min(slides.length-1,current+delta));
    if(next===current)return;
-   // Mantém o ponto de leitura: a navegação não deve mandar a página ao topo.
-   const anchor=event&&event.currentTarget;
-   const before=anchor?anchor.getBoundingClientRect().top:null;
-   current=next;update();
-   if(anchor&&before!==null){
-     requestAnimationFrame(()=>{
-       const after=anchor.getBoundingClientRect().top;
-       window.scrollBy(0,after-before);
-     });
-   }
+   // Preserva exatamente a posição vertical da página ao trocar o conteúdo.
+   const savedY=window.scrollY||window.pageYOffset||0;
+   current=next;
+   update();
+   requestAnimationFrame(()=>{
+     window.scrollTo({top:savedY,left:0,behavior:'auto'});
+     requestAnimationFrame(()=>window.scrollTo({top:savedY,left:0,behavior:'auto'}));
+   });
  }
  ['prevDay','prevDayBottom'].forEach(id=>$(id).addEventListener('click',e=>move(-1,e)));
  ['nextDay','nextDayBottom'].forEach(id=>$(id).addEventListener('click',e=>move(1,e)));
