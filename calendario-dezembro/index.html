@@ -2079,6 +2079,48 @@ p,.post-summary,.side-card p,.section-head p,.week-head p,.day-slide .details-co
  .day-slide .details-content p,.material-block p{font-size:13px!important;line-height:1.75!important}
 }
 
+
+/* AJUSTE VISUAL REFORCADO — CARDS LEGIVEIS E GRADE RESPONSIVA */
+body{font-size:15px!important;line-height:1.72!important}
+.shell{width:min(1480px,100%)!important;padding-left:clamp(18px,3vw,42px)!important;padding-right:clamp(18px,3vw,42px)!important}
+.content{min-width:0!important}
+.week{padding:22px!important;margin-bottom:24px!important;border-radius:18px!important}
+.week-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.post{padding:17px!important;gap:13px!important;border-radius:14px!important;background:#fffdfa!important;box-shadow:0 5px 18px #32160e0a!important}
+.post summary{grid-template-columns:minmax(76px,88px) minmax(0,1fr)!important;column-gap:15px!important;row-gap:10px!important}
+.post-top{min-height:108px!important;border-radius:10px!important;background:#f7e9df!important;padding:12px 8px!important}
+.date{font-size:23px!important}
+.format{font-size:11px!important;padding:6px 8px!important}
+.post-title{font-size:21px!important;line-height:1.24!important}
+.post-summary{font-size:14px!important;line-height:1.72!important}
+.post-category{font-size:12px!important;line-height:1.5!important}
+.open-hint{font-size:12px!important;padding-top:11px!important}
+.details-content{margin-top:13px!important;padding-top:12px!important}
+.details-content h4{font-size:12px!important}
+.details-content p{font-size:13px!important;line-height:1.78!important}
+.week-head h3{font-size:27px!important}
+.week-head p,.week-count{font-size:12px!important}
+.section-head h2{font-size:34px!important}
+.section-head p{font-size:13px!important}
+.filter,.tool,.search input{font-size:12px!important}
+@media(max-width:1050px){
+ .week-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+ .post-title{font-size:20px!important}
+}
+@media(max-width:650px){
+ .shell{padding-left:14px!important;padding-right:14px!important}
+ .week{padding:14px 11px!important}
+ .week-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ .post{padding:15px!important}
+ .post summary{grid-template-columns:74px minmax(0,1fr)!important;column-gap:12px!important}
+ .post-top{min-height:94px!important}
+ .date{font-size:21px!important}
+ .post-title{font-size:20px!important}
+ .post-summary{font-size:14px!important}
+ .post-category,.open-hint{font-size:12px!important}
+ .week-head h3{font-size:23px!important}
+ .section-head h2{font-size:29px!important}
+}
 </style>
 </head><body>
 <header class="hero"><div class="shell">
