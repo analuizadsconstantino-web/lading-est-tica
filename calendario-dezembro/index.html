@@ -2121,6 +2121,60 @@ body{font-size:15px!important;line-height:1.72!important}
  .week-head h3{font-size:23px!important}
  .section-head h2{font-size:29px!important}
 }
+
+/* SISTEMA TIPOGRAFICO E RESPONSIVO — CAMADA FINAL CONSOLIDADA */
+:root{--font-editorial:'Cormorant Garamond',Georgia,serif;--font-ui:'Manrope',Arial,sans-serif}
+html{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,input,select,textarea{font-family:var(--font-ui)!important}
+body{font-size:14px!important;line-height:1.65!important}
+h1,h2,h3,h4,.brand strong,.stat strong,.side-card h2,.section-head h2,.week-head h3,.post-title,.day-current strong,.day-slide .post-title,.overview-title{font-family:var(--font-editorial)!important}
+p,.post-summary,.side-card p,.section-head p,.week-head p,.day-slide .details-content p,.material-block p,.story-item small{font-family:var(--font-ui)!important;line-height:1.65!important}
+.post{min-width:0!important;padding:16px!important;gap:12px!important}
+.post summary{display:grid!important;grid-template-columns:minmax(82px,94px) minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;column-gap:14px!important;row-gap:9px!important;align-items:start!important;min-width:0!important}
+.post-top{grid-column:1!important;grid-row:1/5!important;width:100%!important;min-width:0!important;min-height:100px!important;padding:10px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important}
+.date{font:700 21px/1.2 var(--font-editorial)!important;white-space:nowrap!important}
+.format{display:inline-flex!important;justify-content:center!important;max-width:100%!important;white-space:normal!important;text-align:center!important;overflow-wrap:normal!important;word-break:normal!important;font:700 11px/1.5 var(--font-ui)!important;letter-spacing:.02em!important;padding:5px 7px!important}
+.post-title{grid-column:2!important;grid-row:1!important;min-width:0!important;font:600 20px/1.28 var(--font-editorial)!important;overflow-wrap:break-word!important;word-break:normal!important}
+.post-summary{grid-column:2!important;grid-row:2!important;min-width:0!important;font:400 13px/1.65 var(--font-ui)!important}
+.post-category{grid-column:2!important;grid-row:3!important;min-width:0!important;font:700 12px/1.5 var(--font-ui)!important}
+.open-hint{grid-column:2!important;grid-row:4!important;min-width:0!important;font:700 12px/1.55 var(--font-ui)!important;padding-top:10px!important}
+.open-hint b{font-size:16px!important}
+.post details,.post summary>*{min-width:0!important}
+.details-content h4,.material-block h4{font-size:12px!important;line-height:1.5!important}
+.details-content p,.material-block p,.material-block li{font-size:13px!important;line-height:1.7!important}
+.copy-caption,.backup-buttons button,.day-navigation button,.check select{font-size:12px!important;line-height:1.5!important}
+.date,.format,.post-category,.open-hint,.overview-date,.overview-format,.overview-category,.overview-action,.side-links a,.filter,.tool,.legend,.progress-row,.week-count{letter-spacing:normal}
+.week-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.week{padding:18px!important}
+@media(max-width:1050px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:760px){
+ .shell{padding-left:16px!important;padding-right:16px!important}
+ .week-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ .post{padding:13px!important}
+ .post summary{grid-template-columns:minmax(70px,78px) minmax(0,1fr)!important;column-gap:11px!important}
+ .post-top{min-height:92px!important}
+ .date{font-size:19px!important}
+ .post-title{font-size:18px!important}
+ .post-summary{font-size:13px!important}
+ .post-category,.open-hint,.format{font-size:11px!important}
+}
+@media(max-width:520px){
+ .shell{padding-left:13px!important;padding-right:13px!important}
+ .week-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .week{padding:13px 10px!important}
+ .post{padding:14px!important}
+ .post summary{grid-template-columns:76px minmax(0,1fr)!important;column-gap:12px!important;row-gap:8px!important}
+ .post-top{min-height:94px!important}
+ .date{font-size:20px!important}
+ .format{font-size:11px!important;padding:5px 6px!important}
+ .post-title{font-size:20px!important;line-height:1.3!important}
+ .post-summary{font-size:13px!important;line-height:1.7!important}
+ .post-category,.open-hint{font-size:12px!important}
+ .week-head{align-items:flex-start!important}
+ .filters{flex-wrap:wrap!important}
+ .search{width:100%!important;min-width:0!important}
+}
+
 </style>
 </head><body>
 <header class="hero"><div class="shell">
@@ -3163,5 +3217,65 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 
+
+
+<script>
+/* STATUS UNICO POR PUBLICACAO: chave estavel pela data, compartilhada pelo card e checklist mensal. */
+document.addEventListener('DOMContentLoaded',function(){
+ const statusKey='ana-constantino-dec-2026-checklist';
+ const progressKey='ana-calendar-dec-2026-progress';
+ const labels={pending:'Não programado',programmed:'Programado',published:'Publicado'};
+ const valid=v=>Object.prototype.hasOwnProperty.call(labels,v);
+ const safeRead=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return {}}};
+ const status=safeRead(statusKey),legacy=safeRead(progressKey);
+ const monthly=document.getElementById('monthlyDays');
+ const monthSelects=new Map();
+ if(monthly)monthly.querySelectorAll('.monthly-day').forEach(row=>{const d=row.dataset.date,sel=row.querySelector('select');if(d&&sel)monthSelects.set(d,sel)});
+ const posts=Array.from(document.querySelectorAll('#daySlides .day-slide'));
+ posts.forEach(slide=>{
+   const date=slide.dataset.date,article=slide.querySelector('article.post');
+   if(!date||!article)return;
+   const stableId='post-'+date;
+   article.dataset.postId=stableId;
+   const old=article.querySelector('.check input[type="checkbox"]');
+   let initial=valid(status[date])?status[date]:(monthSelects.has(date)&&valid(monthSelects.get(date).value)?monthSelects.get(date).value:(legacy[date]?'published':'pending'));
+   if(!valid(initial))initial='pending';
+   const wrap=document.createElement('label');wrap.className='check post-status-control';
+   const caption=document.createElement('span');caption.textContent='Status da publicação';
+   const select=document.createElement('select');select.className='post-status-select';select.dataset.postId=stableId;select.dataset.date=date;select.setAttribute('aria-label','Status da publicação '+date);
+   Object.entries(labels).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option)});
+   select.value=initial;wrap.append(caption,select);
+   if(old){old.checked=initial==='published';old.parentElement.replaceWith(wrap)}else article.appendChild(wrap);
+   const monthlySelect=monthSelects.get(date);
+   if(monthlySelect)monthlySelect.value=initial;
+   function paint(value){
+     article.dataset.status=value;
+     select.dataset.status=value;
+     select.setAttribute('aria-label','Status da publicação '+date+': '+labels[value]);
+   }
+   paint(initial);
+   select.addEventListener('change',()=>{
+     const value=valid(select.value)?select.value:'pending';
+     status[date]=value;paint(value);
+     if(monthlySelect&&monthlySelect.value!==value){monthlySelect.value=value;monthlySelect.dispatchEvent(new Event('change',{bubbles:true}))}
+     const progress={};Object.keys(status).forEach(d=>progress[d]=status[d]==='published');
+     try{localStorage.setItem(statusKey,JSON.stringify(status));localStorage.setItem(progressKey,JSON.stringify(progress))}catch(e){}
+   });
+ });
+ // A mudança pelo checklist mensal também atualiza o seletor do card correspondente.
+ monthSelects.forEach((monthlySelect,date)=>{
+   monthlySelect.addEventListener('change',()=>{
+     if(!valid(monthlySelect.value))return;
+     status[date]=monthlySelect.value;
+     const cardSelect=document.querySelector('.post-status-select[data-date="'+date+'"]');
+     if(cardSelect){cardSelect.value=monthlySelect.value;const article=cardSelect.closest('article.post');if(article)article.dataset.status=monthlySelect.value}
+     const progress={};Object.keys(status).forEach(d=>progress[d]=status[d]==='published');
+     try{localStorage.setItem(statusKey,JSON.stringify(status));localStorage.setItem(progressKey,JSON.stringify(progress))}catch(e){}
+   });
+ });
+ const filter=document.getElementById('checklistFilter');
+ if(filter)filter.dispatchEvent(new Event('change',{bubbles:true}));
+});
+</script>
 
 </body></html>
