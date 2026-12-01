@@ -1751,6 +1751,16 @@ main.shell{max-width:1320px!important}
  #daySlides .day-slide article.post .details-content .copy-caption{width:100%!important}
 }
 
+
+/* FAIL-SAFE DE RENDERIZAÇÃO: conteúdo principal nunca fica invisível */
+html body .planner,html body .monthly-checklist,
+html body .planner.reveal-on-scroll,html body .monthly-checklist.reveal-on-scroll{
+ opacity:1!important;visibility:visible!important;transform:none!important;
+}
+html body #daySlides{display:block!important;visibility:visible!important;min-height:120px!important}
+html body #daySlides>.day-slide:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
+html body #daySlides>.day-slide[hidden]{display:none!important}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1764,7 +1774,7 @@ main.shell{max-width:1320px!important}
   </section>
   <div class="month-progress"><div><span>Dezembro 2026 · programação diária</span><b id="dayProgress">1 / 33</b></div><div class="track"><i id="dayProgressBar"></i></div></div>
   <div class="day-navigation"><button type="button" id="prevDay" aria-label="Dia anterior" disabled>←</button><div class="day-current"><span id="dayPosition">DIA 01</span><strong id="dayDate">segunda-feira, 30 de novembro de 2026</strong><small id="dayFormat">POST ESTÁTICO</small></div><button type="button" id="nextDay" aria-label="Próximo dia">→</button></div>
-  <div id="daySlides"><section class="day-slide" hidden data-index="0" data-date="2026-12-01"><div class="day-heading"><div><span class="day-kicker">SEMANA 01 · PUBLICAÇÃO 01 DE 33</span><h3>terça-feira, 01 de dezembro de 2026</h3><p>Reel profissional com roteiro, cenas de apoio e CTA.</p></div><span class="format-label reel">REEL PROFISSIONAL</span></div><article class="post reel" data-type="reel" data-tag="Reels"><details><summary><span class="post-top"><span class="date">01/12 · Terça</span><span class="format">▶ Reel</span></span><span class="post-title">Quem é Ana Constantino?</span><span class="post-summary">Reel de apresentação profissional publicado em 01/12: apresentação de Ana Constantino, sua atuação como esteticista e cosmetóloga e sua proposta de cuidado individualizado.</span><span class="post-category">Limpeza de pele</span><span class="open-hint">Abrir roteiro e legenda <b>＋</b></span></summary><div class="details-content"><section><h4>Roteiro completo de fala</h4><p>GANCHO: “Eu não escolho um procedimento antes de entender estas coisas sobre sua pele.”
+  <div id="daySlides"><section class="day-slide" data-index="0" data-date="2026-12-01"><div class="day-heading"><div><span class="day-kicker">SEMANA 01 · PUBLICAÇÃO 01 DE 33</span><h3>terça-feira, 01 de dezembro de 2026</h3><p>Reel profissional com roteiro, cenas de apoio e CTA.</p></div><span class="format-label reel">REEL PROFISSIONAL</span></div><article class="post reel" data-type="reel" data-tag="Reels"><details><summary><span class="post-top"><span class="date">01/12 · Terça</span><span class="format">▶ Reel</span></span><span class="post-title">Quem é Ana Constantino?</span><span class="post-summary">Reel de apresentação profissional publicado em 01/12: apresentação de Ana Constantino, sua atuação como esteticista e cosmetóloga e sua proposta de cuidado individualizado.</span><span class="post-category">Limpeza de pele</span><span class="open-hint">Abrir roteiro e legenda <b>＋</b></span></summary><div class="details-content"><section><h4>Roteiro completo de fala</h4><p>GANCHO: “Eu não escolho um procedimento antes de entender estas coisas sobre sua pele.”
 FALA: “Primeiro, quero conhecer seu histórico e sua rotina de cuidados. Depois, observo a condição atual da pele, a sensibilidade, as queixas e o objetivo que você deseja alcançar. Também considero possíveis contraindicações e se você conseguirá seguir os cuidados em casa. Só então faz sentido conversar sobre um protocolo.”
 FECHAMENTO: “Aqui, o procedimento começa pela avaliação — não pela moda.”</p></section><section><h4>Direção de gravação / arte</h4><p>Grave na vertical 9:16, com a câmera na altura dos olhos e luz frontal. Faça a fala principal em plano médio, olhando para a lente. Depois grave 4 takes de apoio de 2–4 segundos: detalhe da bancada, materiais, preparação do ambiente e um close de mãos trabalhando sem identificar pacientes. Edição: gancho escrito nos 2 primeiros segundos; corte pausas; insira legendas revisadas; alterne fala e takes; finalize com a frase de fechamento. Capa com título curto, fundo chocolate/nude e logo discreta.</p></section><section><h4>Legenda estratégica</h4><p>O que eu observo antes de indicar uma limpeza de pele 🤎
 
@@ -2775,6 +2785,19 @@ document.addEventListener('DOMContentLoaded',function(){
  },{threshold:.08,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>{el.classList.add('reveal-on-scroll');observer.observe(el);});
 });
+</script>
+
+<script>
+/* Recuperação independente: mantém o primeiro conteúdo visível mesmo se outro script falhar. */
+(function(){
+ function recover(){
+  var planner=document.querySelector('.planner');
+  if(planner){planner.style.setProperty('opacity','1','important');planner.style.setProperty('visibility','visible','important');planner.style.setProperty('transform','none','important');}
+  var slides=document.querySelectorAll('#daySlides>.day-slide');
+  if(slides.length&&!Array.from(slides).some(function(x){return !x.hidden;})){slides[0].hidden=false;}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recover,{once:true});else recover();
+})();
 </script>
 
 </body></html>
