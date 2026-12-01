@@ -1323,6 +1323,14 @@ DEPOIS: responda às interações dos Stories e às mensagens com orientação o
   <div class="checklist-tools"><label class="checklist-filter">Visualizar <select id="checklistFilter"><option value="all">Todos os dias</option><option value="pending">Não programados</option><option value="programmed">Programados</option><option value="published">Publicados</option></select></label><span id="checklistPending">31 dias para conferir</span></div>
   <div class="monthly-days" id="monthlyDays" aria-live="polite"></div>
   <p class="checklist-note">Este controle fica salvo neste navegador. Marcar um dia aqui não agenda a publicação no Instagram; serve para acompanhar sua organização.</p>
+</section><section class="monthly-checklist stories-manager" id="stories-checklist" aria-labelledby="storiesTitle">
+ <div class="checklist-heading"><div><span class="eyebrow">ROTINA DE STORIES</span><h2 id="storiesTitle">Controle dos Stories</h2><p>Uma área separada para acompanhar os quatro Stories de cada dia: três visuais sem fala e um com você falando.</p></div><div class="checklist-total"><strong id="storiesDone">0/128</strong><span>Stories concluídos</span></div></div>
+ <div class="checklist-progress"><i id="storiesProgress"></i></div>
+ <div class="checklist-legend"><span><i class="legend-dot published"></i> Feito</span><span><i class="legend-dot pending"></i> Pendente</span></div>
+ <div class="checklist-tools"><label class="checklist-filter">Visualizar <select id="storiesFilter"><option value="all">Todos os dias</option><option value="pending">Com Stories pendentes</option><option value="done">Todos concluídos</option></select></label><span id="storiesPending">Dias com Stories pendentes</span></div>
+ <div class="stories-days" id="storiesDays"></div>
+ <div class="backup-actions"><div><strong>Histórico de produção</strong><small>As marcações ficam salvas neste navegador mesmo quando você fecha a página.</small></div><div class="backup-buttons"><button type="button" id="exportHistory">Exportar backup</button><button type="button" id="importHistory">Restaurar backup</button><input type="file" id="importHistoryFile" accept="application/json,.json" hidden></div></div>
+ <p class="checklist-note">O histórico é salvo neste navegador e dispositivo. Para transferir para outro aparelho ou se proteger contra a limpeza dos dados do navegador, exporte um backup e restaure-o no outro dispositivo.</p>
 </section></main><footer><div class="shell foot"><span>ANA CONSTANTINO · ESTÉTICA INTEGRATIVA</span><span>Calendário editorial · Dezembro 2026</span></div></footer>
 
 
@@ -1479,4 +1487,81 @@ document.addEventListener('DOMContentLoaded',function(){
  }
 
 });
+
+ // Checklist independente dos Stories: quatro itens por data.
+ const storiesDays=$('storiesDays');
+ if(storiesDays){
+   const storyKey='ana-constantino-dec-2026-stories';
+   let storyState={};try{storyState=JSON.parse(localStorage.getItem(storyKey)||'{}')||{};}catch(e){}
+   const daySlides=Array.from(document.querySelectorAll('.day-slide'));
+   daySlides.forEach(slide=>{
+     const date=slide.dataset.date, d=new Date(date+'T12:00:00');
+     const labelDate=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+     const block=Array.from(slide.querySelectorAll('.material-block')).find(b=>/stories de apoio/i.test(b.querySelector('h4')?.textContent||''));
+     const lines=(block?.querySelector('p')?.innerText||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+     const details=document.createElement('details');details.className='story-day';details.dataset.date=date;
+     const summary=document.createElement('summary'), title=document.createElement('span');title.className='story-day-title';
+     const strong=document.createElement('strong');strong.textContent=labelDate.charAt(0).toUpperCase()+labelDate.slice(1);
+     const small=document.createElement('small');small.textContent='3 Stories visuais sem fala + 1 Story falado';title.append(strong,small);
+     const count=document.createElement('span');count.className='story-day-count';count.dataset.count='1';summary.append(title,count);
+     const list=document.createElement('div');list.className='story-items';
+     for(let n=1;n<=4;n++){
+       const re=new RegExp('STORY '+n+'\\s*[—-]\\s*([^:]+):\\s*(.*)','i');
+       const line=lines.find(x=>re.test(x)), match=line?.match(re);
+       const text=match?match[2].trim():'Consulte a orientação de Stories no conteúdo deste dia.';
+       const visualLine=lines.find(x=>/^Visual:/i.test(x));
+       const visual=visualLine?visualLine.replace(/^Visual:\s*/i,''):'';
+       const item=document.createElement('label');item.className='story-item';
+       const input=document.createElement('input');input.type='checkbox';input.checked=!!storyState[date]?.[n];input.dataset.story=n;
+       const wrap=document.createElement('span'), b=document.createElement('b'), p=document.createElement('small');
+       b.textContent='Story '+n+' · '+(n===4?'VOCÊ FALANDO':'SEM FALA');
+       p.textContent=text+(visual&&n<4?'\nVisual: '+visual:'');
+       wrap.append(b,p);item.append(input,wrap);if(input.checked)item.classList.add('is-done');
+       input.addEventListener('change',()=>{
+         storyState[date]=storyState[date]||{};storyState[date][n]=input.checked;
+         item.classList.toggle('is-done',input.checked);
+         try{localStorage.setItem(storyKey,JSON.stringify(storyState));}catch(e){}
+         updateStories();
+       });
+       list.append(item);
+     }
+     details.append(summary,list);storiesDays.append(details);
+   });
+   function updateStories(){
+     const inputs=Array.from(storiesDays.querySelectorAll('input[type=checkbox]'));
+     const done=inputs.filter(x=>x.checked).length;
+     $('storiesDone').textContent=done+'/'+inputs.length;
+     $('storiesProgress').style.width=(inputs.length?done/inputs.length*100:0)+'%';
+     const pending=Array.from(storiesDays.querySelectorAll('.story-day')).filter(x=>x.querySelectorAll('input:checked').length<4).length;
+     $('storiesPending').textContent=pending+' dias com Stories pendentes';
+     const filter=$('storiesFilter').value;
+     storiesDays.querySelectorAll('.story-day').forEach(day=>{
+       const n=day.querySelectorAll('input:checked').length;
+       day.hidden=filter==='pending'?n===4:filter==='done'?n!==4:false;
+       day.querySelector('[data-count]').textContent=n+'/4 feitos';
+     });
+   }
+   $('storiesFilter').addEventListener('change',updateStories);updateStories();
+ }
+ // Exportar e restaurar histórico de todos os checklists.
+ const exportBtn=$('exportHistory'),importBtn=$('importHistory'),fileInput=$('importHistoryFile');
+ if(exportBtn&&importBtn&&fileInput){
+   const keys=['ana-calendar-dec-2026-progress','ana-constantino-dec-2026-checklist','ana-constantino-dec-2026-stories'];
+   exportBtn.addEventListener('click',()=>{
+     const backup={version:1,exportedAt:new Date().toISOString(),data:{}};
+     keys.forEach(k=>{try{backup.data[k]=JSON.parse(localStorage.getItem(k)||'{}');}catch(e){backup.data[k]={};}});
+     const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ana-constantino-historico-calendario.json';a.click();URL.revokeObjectURL(url);
+   });
+   importBtn.addEventListener('click',()=>fileInput.click());
+   fileInput.addEventListener('change',async()=>{
+     const file=fileInput.files?.[0];if(!file)return;
+     try{
+       const backup=JSON.parse(await file.text());if(!backup.data||typeof backup.data!=='object')throw new Error('invalid');
+       keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(backup.data,k))localStorage.setItem(k,JSON.stringify(backup.data[k]));});
+       alert('Histórico restaurado. A página será atualizada.');location.reload();
+     }catch(e){alert('Não foi possível restaurar. Selecione um backup JSON exportado por esta página.');}
+     fileInput.value='';
+   });
+ }
 </script></body></html>
