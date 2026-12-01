@@ -1075,6 +1075,73 @@ html,body,main.shell{background:#1b0f0b!important;color:#f7eee8!important}
 .story-item.is-done b,.story-item.is-done small{color:#edf4e8!important}
 @media(max-width:700px){.story-items{grid-template-columns:1fr!important}}
 
+
+/* PALETA TIPOGRAFICA GLOBAL — correção final de legibilidade */
+html,body{color:#f7eee8!important}
+body{ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility }
+body p,body li,body small,body label,body span,body strong,body b,body h1,body h2,body h3,body h4,body h5,body h6{ text-shadow:none!important }
+
+/* Textos gerais sobre superfícies escuras */
+.hero,.hero *,main,.planner,.content,.section-intro,.month-progress,
+.day-navigation,.day-current,.day-slide,.day-slide .details-content,
+.monthly-checklist,.stories-manager,.story-day,.backup-actions,footer{
+ color:#f7eee8!important;
+}
+.section-intro h2,.day-current strong,.day-heading h3,.post-title,
+.checklist-heading h2,.story-day-title strong{color:#fff5ef!important}
+.section-intro p,.planner-note,.day-heading p,.post-summary,
+.day-slide .details-content p,.checklist-heading p,.checklist-note,
+.story-day-title small,.story-item small,.backup-actions small,
+footer,.foot span{color:#d5c2b6!important}
+.eyebrow,.day-kicker,.day-current span,.day-current small,
+.post-category,.open-hint,.details-content h4{color:#e0ad8d!important}
+
+/* Barras de filtro claras: texto escuro, controles com contraste */
+.checklist-tools,.checklist-tools *,.checklist-filter{
+ color:#4a2b20!important;
+}
+.checklist-tools{background:#f8f1ec!important;border:1px solid #e3d2c7!important;border-radius:11px!important}
+.checklist-filter select{
+ background:#2c1b14!important;color:#fff5ef!important;border:1px solid #8d604b!important;
+}
+.checklist-filter select option{background:#2c1b14!important;color:#fff5ef!important}
+#checklistPending,#storiesPending{color:#76513f!important;font-weight:600!important}
+
+/* Checklist mensal: os cartões são claros, portanto a tipografia deve ser escura */
+#monthlyDays .monthly-day{color:#432014!important}
+#monthlyDays .monthly-day .day-info,
+#monthlyDays .monthly-day .day-info strong,
+#monthlyDays .monthly-day .day-info small{
+ color:#432014!important;
+}
+#monthlyDays .monthly-day .day-number{font-weight:700!important}
+#monthlyDays .monthly-day select{font-weight:600!important}
+#monthlyDays .monthly-day .status-color-label{font-weight:700!important}
+
+/* Stories: cartões escuros com texto claro e hierarquia definida */
+#storiesDays .story-day{background:#38251c!important;border:1px solid #63483b!important}
+#storiesDays .story-day summary,
+#storiesDays .story-day-title,
+#storiesDays .story-day-title strong{color:#fff5ef!important}
+#storiesDays .story-day-title small{color:#d5c2b6!important}
+#storiesDays .story-day-count{background:#5b4031!important;color:#fff5ef!important}
+#storiesDays .story-item{background:#302019!important;border:1px solid #63483b!important}
+#storiesDays .story-item b{color:#fff5ef!important}
+#storiesDays .story-item small{color:#e3d2c7!important}
+#storiesDays .story-item.is-done b{color:#c9d9bd!important}
+
+/* Histórico e botões */
+.backup-actions strong{color:#fff5ef!important}
+.backup-actions small{color:#d5c2b6!important}
+.backup-buttons button,.copy-caption{color:#fffaf6!important}
+button,select,input{font-family:'Manrope',sans-serif!important}
+input::placeholder{color:#cbb8ac!important;opacity:1!important}
+@media(max-width:700px){
+ .checklist-tools{background:#f8f1ec!important}
+ #monthlyDays .monthly-day .day-info strong,
+ #monthlyDays .monthly-day .day-info small{color:#432014!important}
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
