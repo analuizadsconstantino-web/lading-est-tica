@@ -589,6 +589,43 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #B76
  .monthly-day select{font-size:9px;padding:8px 17px 8px 7px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Área independente de produção dos Stories */
+.stories-manager{margin-top:22px;background:linear-gradient(145deg,#fffdfa,#fbf6f1)}
+.stories-manager .checklist-heading h2{font-size:30px}
+.stories-days{display:grid;gap:9px}
+.story-day{border:1px solid #eadbd1;border-radius:12px;background:#fff;overflow:hidden}
+.story-day summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.story-day summary::-webkit-details-marker{display:none}
+.story-day summary:hover{background:#fdf9f5}
+.story-day-title{display:grid;gap:4px;min-width:0}
+.story-day-title strong{font-size:12px;color:#432014}
+.story-day-title small{font-size:10px;color:#8a776d}
+.story-day-count{font-size:10px;color:#75432f;white-space:nowrap;background:#f7eee8;padding:7px 10px;border-radius:30px}
+.story-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 12px 12px}
+.story-item{display:flex;align-items:flex-start;gap:10px;padding:12px;background:#fbf7f3;border:1px solid #eee2d9;border-radius:9px;min-width:0}
+.story-item input{width:17px;height:17px;accent-color:#75432f;flex:0 0 auto;margin:1px 0 0}
+.story-item span{display:grid;gap:4px;min-width:0}
+.story-item b{font-size:10px;color:#4A2415}
+.story-item small{font-size:10px;color:#79665b;line-height:1.55;white-space:pre-line}
+.story-item.is-done{background:#f4f7f2;border-color:#dce6d8}
+.story-item.is-done b{text-decoration:line-through;color:#71816b}
+.backup-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:17px;padding:14px;background:#f7eee8;border:1px solid #eadbd1;border-radius:11px}
+.backup-actions>div:first-child{display:grid;gap:4px}
+.backup-actions strong{font-size:11px;color:#432014}
+.backup-actions small{font-size:9px;line-height:1.5;color:#806b60}
+.backup-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.backup-buttons button{border:1px solid #75432f;border-radius:30px;padding:9px 13px;background:#4A2415;color:#fff7f1;font:600 10px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.backup-buttons button:hover{background:#75432f;transform:translateY(-1px)}
+.stories-manager .checklist-note{max-width:760px}
+@media(max-width:700px){
+ .stories-manager .checklist-heading h2{font-size:25px}
+ .story-day summary{padding:12px}
+ .story-items{grid-template-columns:1fr;padding:0 9px 9px}
+ .backup-actions{align-items:flex-start;flex-direction:column}
+ .backup-buttons{width:100%}
+ .backup-buttons button{flex:1}
+}
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
