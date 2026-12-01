@@ -681,6 +681,85 @@ button,select,input{font-family:'Manrope',sans-serif}
 button,a,.post,.material-block,.monthly-day,.story-day{transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #b88970!important;outline-offset:3px}
 @media(max-width:700px){h1{font-size:48px!important}.brand strong{font-size:24px!important}.checklist-heading h2{font-size:29px!important}.material-block p,.story-item small{font-size:11px!important;line-height:1.75!important}}
+
+/* AJUSTE REAL DA INTERFACE ATUAL — dezembro/2026 */
+:root{
+ --coffee:#40251c!important;--brown:#76513f!important;--caramel:#ad765d!important;
+ --nude:#ead4c3!important;--beige:#f3e9e2!important;--paper:#fffaf6!important;
+ --ink:#34251f!important;--muted:#81736b!important;--line:#e8dcd4!important;
+}
+html,body{background:#f7f3ef!important;color:#34251f!important;font-family:'Manrope',sans-serif!important}
+.hero{background:linear-gradient(115deg,#2c1913 0%,#452b20 58%,#684a3a 100%)!important;padding:27px 0 31px!important}
+.hero .nav{padding-bottom:23px!important}
+.hero .brand strong{font:600 26px/1.1 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:#fffaf6!important}
+.hero .month{background:rgba(255,250,246,.08)!important;border-color:#ffffff38!important;color:#ead4c3!important}
+.hero-simple{align-items:center!important;gap:28px!important}
+.hero-simple h1{font:600 clamp(38px,5vw,56px)/.98 'Cormorant Garamond',serif!important;color:#fffaf6!important;letter-spacing:-.03em!important}
+.hero-simple h1 em{color:#e7c9b4!important}
+.hero-simple p{max-width:340px!important;font:400 12px/1.75 'Manrope',sans-serif!important;color:#eadfd8!important}
+main.shell{width:min(1020px,100%)!important;padding:34px 28px 64px!important}
+.planner{max-width:900px!important}
+.section-intro{border-color:#e7d9cf!important;margin-bottom:19px!important}
+.section-intro .eyebrow{color:#a77960!important;letter-spacing:1.8px!important}
+.section-intro h2{font:600 34px/1.05 'Cormorant Garamond',serif!important;color:#40251c!important;margin:4px 0!important}
+.section-intro p{font:400 12px/1.7 'Manrope',sans-serif!important;color:#81736b!important}
+.month-progress{background:#fffdfa!important;border:1px solid #e8dcd4!important;border-radius:14px!important;padding:15px 18px!important;box-shadow:0 8px 25px rgba(64,37,28,.045)!important}
+.month-progress>div:first-child{font:500 11px 'Manrope',sans-serif!important;color:#81736b!important}
+.month-progress b{color:#40251c!important}
+.track{height:6px!important;background:#f0e7e0!important}
+.track i{background:linear-gradient(90deg,#8d6049,#bd8e73)!important}
+.day-navigation{grid-template-columns:50px minmax(0,1fr) 50px!important;gap:16px!important;margin:0 0 19px!important}
+.day-navigation>button{width:48px!important;height:48px!important;background:#fffdfa!important;border-color:#e5d7cd!important;color:#76513f!important;box-shadow:0 4px 12px rgba(64,37,28,.045)!important}
+.day-navigation>button:hover:not(:disabled){background:#40251c!important;color:#fffaf6!important}
+.day-current{gap:5px!important}
+.day-current span,.day-kicker{font:700 9px 'Manrope',sans-serif!important;letter-spacing:1.7px!important;color:#a77960!important}
+.day-current strong{font:600 25px 'Cormorant Garamond',serif!important;color:#40251c!important}
+.day-current small{font:700 9px 'Manrope',sans-serif!important;letter-spacing:1.3px!important;color:#8b6957!important}
+.day-slide{background:#fffdfa!important;border:1px solid #e8dcd4!important;border-radius:18px!important;padding:25px 28px!important;box-shadow:0 12px 32px rgba(64,37,28,.055)!important}
+.day-heading{border-color:#eee4dd!important;padding-bottom:19px!important}
+.day-heading h3{font:600 26px 'Cormorant Garamond',serif!important;color:#40251c!important}
+.day-heading p{font:400 11px/1.6 'Manrope',sans-serif!important;color:#81736b!important}
+.format-label{font:700 9px 'Manrope',sans-serif!important;letter-spacing:1px!important;border-radius:30px!important;padding:9px 13px!important}
+.format-label.reel{background:#f2e4dc!important;color:#875b46!important}
+.format-label.static{background:#f1e9e3!important;color:#6d5141!important}
+.day-slide .post-title{font:600 27px/1.18 'Cormorant Garamond',serif!important;color:#40251c!important}
+.day-slide .post-summary{font:400 12px/1.8 'Manrope',sans-serif!important;color:#75665e!important}
+.day-slide .post-category{font:700 10px 'Manrope',sans-serif!important;color:#9a7059!important;letter-spacing:.3px!important}
+.day-slide .open-hint{font:600 10px 'Manrope',sans-serif!important;color:#a77960!important;border-color:#eee4dd!important}
+.day-slide .details-content{border-color:#e8dcd4!important}
+.day-slide .details-content .material-grid{gap:13px!important}
+.day-slide .details-content .material-block{background:#fbf7f3!important;border-color:#e9ddd4!important;border-radius:13px!important;padding:18px 20px!important}
+.day-slide .details-content .material-block h4{font:700 9px 'Manrope',sans-serif!important;color:#8b634e!important;letter-spacing:1.3px!important}
+.day-slide .details-content .material-block h4:before{background:#b17c62!important}
+.day-slide .details-content .material-block p{font:400 12px/1.85 'Manrope',sans-serif!important;color:#51443d!important}
+.day-slide .details-content .material-block.script-block{background:#f5ece5!important;border-color:#e9d8cb!important}
+.day-slide .details-content .material-block.content-plan-block{background:#f8f1eb!important}
+.copy-caption,.backup-buttons button{background:#40251c!important;border-color:#40251c!important;color:#fffaf6!important;font:600 10px 'Manrope',sans-serif!important;border-radius:30px!important}
+.copy-caption:hover,.backup-buttons button:hover{background:#76513f!important}
+.check{background:#f6f0eb!important;border:1px solid #eee3dc!important;border-radius:10px!important;color:#765b4d!important}
+.monthly-checklist,.stories-manager{background:#fffdfa!important;border:1px solid #e8dcd4!important;border-radius:17px!important;box-shadow:0 10px 28px rgba(64,37,28,.045)!important}
+.checklist-heading h2{font:600 32px 'Cormorant Garamond',serif!important;color:#40251c!important}
+.checklist-heading p,.checklist-note{font-family:'Manrope',sans-serif!important;color:#81736b!important}
+.monthly-day,.story-day{border-color:#e8dcd4!important;border-radius:11px!important}
+.monthly-day .day-number{font-family:'Cormorant Garamond',serif!important;background:#f2e8e1!important;color:#40251c!important}
+.story-day-title strong{font-family:'Manrope',sans-serif!important;color:#40251c!important}
+.story-item{background:#faf6f2!important;border-color:#eee4dd!important}
+.backup-actions{background:#f4ece6!important;border-color:#e8dcd4!important}
+@media(max-width:700px){
+ .hero{padding:19px 0 24px!important}.hero .nav{padding-bottom:17px!important}
+ .hero .brand strong{font-size:22px!important}
+ .hero-simple h1{font-size:39px!important}
+ .hero-simple p{font-size:11px!important;max-width:100%!important}
+ main.shell{padding:25px 14px 42px!important}
+ .section-intro h2{font-size:29px!important}
+ .day-slide{padding:17px 14px!important;border-radius:14px!important}
+ .day-heading{align-items:flex-start!important;gap:9px!important}
+ .day-heading h3{font-size:22px!important}
+ .day-slide .post-title{font-size:24px!important}
+ .day-slide .details-content .material-block{padding:15px!important}
+ .day-current strong{font-size:21px!important}
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
