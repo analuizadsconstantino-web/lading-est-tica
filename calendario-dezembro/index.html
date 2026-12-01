@@ -1142,6 +1142,88 @@ input::placeholder{color:#cbb8ac!important;opacity:1!important}
  #monthlyDays .monthly-day .day-info small{color:#432014!important}
 }
 
+
+/* ALTO CONTRASTE REAL — textos legíveis em toda a interface */
+html,body{background:#1b0f0b!important;color:#fff7f1!important}
+body,body *{text-shadow:none!important}
+body{font-weight:500!important}
+.hero,.hero *{color:#fff7f1!important}
+.hero .eyebrow,.hero .month{color:#f0c6a9!important}
+main,main *,.planner,.planner *{color:#fff2e9!important}
+.section-intro h2,.checklist-heading h2,.day-current strong,.day-heading h3,
+.post-title,.story-day-title strong{color:#ffffff!important}
+.section-intro p,.day-heading p,.post-summary,.details-content p,
+.checklist-heading p,.checklist-note,.story-day-title small,
+.story-item small,.backup-actions small,.planner-note{color:#eadbd1!important}
+.eyebrow,.day-kicker,.day-current span,.day-current small,
+.post-category,.open-hint,.details-content h4{color:#f0b992!important}
+
+/* Navegação, filtros e barras sem texto apagado */
+.day-navigation,.month-progress,.toolbar,.checklist-tools{
+ background:#302019!important;border:1px solid #765543!important;
+}
+.day-navigation *,.month-progress *,.toolbar *,.checklist-tools *{
+ color:#fff7f1!important;
+}
+.day-navigation button,.filter,.tool,.checklist-filter select{
+ background:#21120e!important;color:#ffffff!important;border:1px solid #a87960!important;
+}
+.filter.active,.filter:hover{background:#a87960!important;color:#ffffff!important}
+.search input{background:#21120e!important;color:#ffffff!important}
+.search input::placeholder{color:#d9c5b8!important;opacity:1!important}
+#checklistPending,#storiesPending{color:#ffffff!important;font-weight:700!important}
+
+/* Todas as linhas do checklist em superfície escura, com texto branco */
+#monthlyDays .monthly-day{
+ background:#302019!important;border:1px solid #765543!important;
+ border-left-width:5px!important;color:#ffffff!important;opacity:1!important;
+}
+#monthlyDays .monthly-day *,
+#monthlyDays .monthly-day .day-info,
+#monthlyDays .monthly-day .day-info strong,
+#monthlyDays .monthly-day .day-info small{
+ color:#ffffff!important;opacity:1!important;
+}
+#monthlyDays .monthly-day .day-number{
+ color:#ffffff!important;font-weight:800!important;
+}
+#monthlyDays .monthly-day select{
+ background:#21120e!important;color:#ffffff!important;
+ border:1px solid #a87960!important;opacity:1!important;
+}
+#monthlyDays .monthly-day select option{background:#21120e!important;color:#ffffff!important}
+#monthlyDays .monthly-day .status-color-label{
+ color:#ffffff!important;font-weight:800!important;opacity:1!important;
+}
+
+/* Legendas e contadores */
+.checklist-legend,.checklist-legend *,.checklist-total,.checklist-total *{
+ color:#fff7f1!important;
+}
+.checklist-legend .legend-dot{opacity:1!important}
+
+/* Stories: texto branco puro e secundário claro */
+#storiesDays,#storiesDays *{opacity:1!important}
+#storiesDays .story-day{background:#302019!important;border:1px solid #765543!important}
+#storiesDays .story-day summary,
+#storiesDays .story-day-title,
+#storiesDays .story-day-title strong,
+#storiesDays .story-day-title small{color:#ffffff!important}
+#storiesDays .story-day-count{background:#76513f!important;color:#ffffff!important}
+#storiesDays .story-item,
+#storiesDays .story-item.is-done{background:#21120e!important;border:1px solid #765543!important}
+#storiesDays .story-item b{color:#ffffff!important;font-weight:800!important}
+#storiesDays .story-item small{color:#f0e4dc!important}
+#storiesDays .story-item.is-done b,
+#storiesDays .story-item.is-done small{color:#ffffff!important}
+
+/* Histórico, rodapé e controles */
+.backup-actions{background:#302019!important;border:1px solid #765543!important}
+.backup-actions *{color:#ffffff!important}
+.backup-buttons button,.copy-caption{background:#a87960!important;color:#ffffff!important;border:1px solid #d4a58a!important}
+footer,footer *{color:#e8d9cf!important}
+button,select,input{font-family:'Manrope',sans-serif!important;font-weight:600!important}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
@@ -1981,9 +2063,9 @@ document.addEventListener('DOMContentLoaded',function(){
      const statusBadge=document.createElement('span');statusBadge.className='status-color-label';
      function paintStatus(value){
        const palette={
-         pending:{label:'Não programado',bg:'#6f1721',fg:'#ffffff',border:'#4a0d15',card:'#f7e9eb'},
-         programmed:{label:'Programado',bg:'#f5d9e8',fg:'#8a315d',border:'#cf78a2',card:'#fff4f9'},
-         published:{label:'Publicado',bg:'#e2ecdc',fg:'#536d4b',border:'#78936d',card:'#f7fbf4'}
+         pending:{label:'Não programado',bg:'#8f2632',fg:'#ffffff',border:'#b34b56',card:'#302019'},
+         programmed:{label:'Programado',bg:'#a94f7a',fg:'#ffffff',border:'#d18aaa',card:'#302019'},
+         published:{label:'Publicado',bg:'#55764a',fg:'#ffffff',border:'#8eaa7f',card:'#302019'}
        };
        const p=palette[value]||palette.pending;
        row.dataset.status=value;statusBadge.textContent=p.label;
