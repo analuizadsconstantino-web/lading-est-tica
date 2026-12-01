@@ -991,6 +991,57 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
  .day-slide,.monthly-checklist,.stories-manager{background:#2c1b14!important}
 }
 
+
+/* CORRECAO DIRETA DE CONTRASTE — navegação diária e cartão da publicação */
+html,body,main.shell{background:#1b0f0b!important;color:#f7eee8!important}
+.day-navigation{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr) 58px!important;
+ align-items:center!important;gap:16px!important;
+ background:#2c1b14!important;border:1px solid #604538!important;
+ border-radius:16px!important;padding:14px 18px!important;
+}
+.day-navigation .day-current{background:transparent!important;color:#fff5ef!important}
+.day-navigation .day-current span{color:#d8a486!important}
+.day-navigation .day-current strong{color:#fff5ef!important}
+.day-navigation .day-current small{color:#d5c2b6!important}
+.day-navigation>button{
+ background:#4a2b20!important;color:#fff5ef!important;
+ border:1px solid #765543!important;border-radius:50%!important;
+}
+.day-navigation>button:disabled{background:#38251c!important;color:#9f897c!important}
+#daySlides .day-slide{
+ background:#2c1b14!important;color:#f7eee8!important;
+ border:1px solid #604538!important;border-radius:18px!important;
+ padding:26px 28px!important;box-shadow:0 12px 30px #0005!important;
+}
+#daySlides .day-slide .day-heading{background:transparent!important;border-color:#604538!important}
+#daySlides .day-slide .day-heading h3{color:#fff5ef!important}
+#daySlides .day-slide .day-heading p{color:#d5c2b6!important}
+#daySlides .day-slide .day-kicker{color:#d8a486!important}
+#daySlides .day-slide .format-label{background:#51372a!important;color:#f4d8c6!important}
+#daySlides .day-slide .post,
+#daySlides .day-slide article.post,
+#daySlides .day-slide .post details,
+#daySlides .day-slide .post summary{background:transparent!important;color:#f7eee8!important}
+#daySlides .day-slide .post-title{color:#fff5ef!important}
+#daySlides .day-slide .post-summary{color:#d5c2b6!important}
+#daySlides .day-slide .post-category,
+#daySlides .day-slide .open-hint{color:#e0ad8d!important}
+#daySlides .day-slide .open-hint{border-color:#604538!important}
+#daySlides .day-slide .details-content{background:transparent!important;border-color:#604538!important}
+#daySlides .day-slide .details-content .material-block{
+ background:#3a261d!important;border:1px solid #63483b!important;color:#f7eee8!important;
+}
+#daySlides .day-slide .details-content .material-block h4{color:#e7b99b!important}
+#daySlides .day-slide .details-content .material-block p,
+#daySlides .day-slide .details-content .material-block li{color:#f0e3da!important}
+#daySlides .day-slide .check{background:#39261d!important;color:#f0e3da!important;border-color:#63483b!important}
+@media(max-width:700px){
+ .day-navigation{grid-template-columns:42px minmax(0,1fr) 42px!important;padding:10px!important;gap:9px!important}
+ #daySlides .day-slide{padding:17px 14px!important}
+ .day-navigation .day-current strong{font-size:19px!important}
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
