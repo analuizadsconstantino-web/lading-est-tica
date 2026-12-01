@@ -1620,6 +1620,137 @@ main.shell{max-width:1320px!important}
 @media(max-width:950px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.overview-grid{grid-template-columns:1fr}.overview-heading{align-items:flex-start;flex-direction:column}.overview-card{padding:13px}}
 
+
+/* CORREÇÃO DEFINITIVA DO CARTÃO E DO ACCORDION DE ROTEIRO */
+#daySlides .day-slide{
+ display:block!important;overflow:visible!important;
+ padding:clamp(20px,3vw,30px)!important;
+ background:#2c1b14!important;border:1px solid #654838!important;
+ border-radius:18px!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important;
+}
+#daySlides .day-slide article.post{
+ display:block!important;position:relative!important;float:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;transform:none!important;overflow:visible!important;
+}
+#daySlides .day-slide article.post details{
+ display:block!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;background:transparent!important;overflow:visible!important;
+}
+#daySlides .day-slide article.post details>summary{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ list-style:none!important;cursor:pointer!important;
+}
+#daySlides .day-slide article.post details>summary::-webkit-details-marker{display:none!important}
+#daySlides .day-slide article.post .post-top{display:none!important}
+#daySlides .day-slide article.post .post-title{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ color:#fff7f1!important;font:600 clamp(23px,3vw,30px)/1.2 'Cormorant Garamond',Georgia,serif!important;
+ overflow-wrap:anywhere!important;
+}
+#daySlides .day-slide article.post .post-summary{
+ display:block!important;width:100%!important;max-width:850px!important;margin:0!important;
+ color:#e7d8ce!important;font:400 13px/1.75 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .post-category{
+ display:inline-flex!important;align-self:flex-start!important;width:auto!important;
+ margin:0!important;padding:7px 12px!important;background:#62402f!important;
+ border:1px solid #a77b5e!important;border-radius:30px!important;
+ color:#fff3e9!important;font:800 10px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .open-hint{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;margin:8px 0 0!important;padding:14px 0 0!important;
+ border-top:1px solid #604638!important;color:#f0b995!important;
+ font:800 11px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .open-hint b{color:#fff7f1!important;font-size:17px!important}
+#daySlides .day-slide article.post details:not([open])>.details-content{display:none!important}
+#daySlides .day-slide article.post details[open]>.details-content{
+ display:block!important;position:static!important;float:none!important;clear:both!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:20px 0 0!important;padding:20px 0 0!important;
+ border-top:1px solid #604638!important;background:transparent!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ gap:12px!important;flex-wrap:wrap!important;margin:0 0 14px!important;padding:11px 14px!important;
+ background:#21120e!important;border:1px solid #604638!important;border-radius:10px!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta strong{
+ color:#f0b995!important;font:800 10px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .details-content .publish-meta span{
+ color:#f7eee8!important;font:600 11px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .details-content .material-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:12px!important;width:100%!important;
+}
+#daySlides .day-slide article.post .details-content .material-block{
+ display:block!important;position:static!important;float:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ grid-column:auto!important;margin:0!important;padding:17px 18px!important;
+ background:#38251d!important;border:1px solid #654838!important;
+ border-radius:12px!important;box-sizing:border-box!important;
+}
+#daySlides .day-slide article.post .details-content .material-block.script-block,
+#daySlides .day-slide article.post .details-content .material-block.caption-block,
+#daySlides .day-slide article.post .details-content .material-block.content-plan-block{
+ grid-column:1/-1!important;
+}
+#daySlides .day-slide article.post .details-content .material-block h4{
+ margin:0 0 10px!important;color:#eab28f!important;
+ font:800 10px/1.5 'Manrope',sans-serif!important;letter-spacing:1px!important;
+}
+#daySlides .day-slide article.post .details-content .material-block p,
+#daySlides .day-slide article.post .details-content .material-block li{
+ margin:0!important;color:#f0e4dc!important;
+ font:400 13px/1.8 'Manrope',sans-serif!important;
+ white-space:pre-line!important;overflow-wrap:anywhere!important;
+}
+#daySlides .day-slide article.post .details-content .script-parts{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;
+}
+#daySlides .day-slide article.post .details-content .script-part{
+ min-width:0!important;margin:0!important;padding:13px!important;
+ background:#21120e!important;border:1px solid #604638!important;border-radius:10px!important;
+}
+#daySlides .day-slide article.post .details-content .script-part b{
+ display:block!important;margin-bottom:7px!important;color:#f0b995!important;
+ font:800 10px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .details-content .script-part p{
+ color:#f0e4dc!important;font:400 12px/1.75 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post .details-content .copy-caption{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ margin:14px 0 0!important;padding:12px 18px!important;width:auto!important;
+ background:#a96f52!important;border:1px solid #d8a98a!important;border-radius:30px!important;
+ color:#fff!important;font:800 11px 'Manrope',sans-serif!important;cursor:pointer!important;
+}
+#daySlides .day-slide article.post>.check{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ width:100%!important;margin:18px 0 0!important;padding:12px 14px!important;
+ background:#38251d!important;border:1px solid #654838!important;border-radius:10px!important;
+ color:#fff7f1!important;font:700 11px 'Manrope',sans-serif!important;
+}
+#daySlides .day-slide article.post>.check input{width:17px!important;height:17px!important;accent-color:#d6a183!important}
+@media(max-width:700px){
+ #daySlides .day-slide{padding:17px 14px!important}
+ #daySlides .day-slide article.post .details-content .material-grid{grid-template-columns:1fr!important}
+ #daySlides .day-slide article.post .details-content .material-block.script-block,
+ #daySlides .day-slide article.post .details-content .material-block.caption-block,
+ #daySlides .day-slide article.post .details-content .material-block.content-plan-block{grid-column:auto!important}
+ #daySlides .day-slide article.post .details-content .script-parts{grid-template-columns:1fr!important}
+ #daySlides .day-slide article.post .details-content .copy-caption{width:100%!important}
+}
+
 </style></head><body>
 <header class="hero"><div class="shell">
   <nav class="nav"><div class="brand"><strong>Ana Constantino Estética Integrativa</strong></div><span class="month">DEZEMBRO 2026</span></nav>
